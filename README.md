@@ -18,6 +18,7 @@ Install mdBook 0.4.52 and [uv](https://docs.astral.sh/uv/), then run:
 
 ```console
 cargo install mdbook --version 0.4.52 --locked
+cargo install mdbook-katex --version 0.9.4 --locked
 uv run python scripts/build_books.py
 ```
 
@@ -53,6 +54,12 @@ uv run python scripts/generate_chapter_validation.py
 - `src/optics_examples`：配套 Python 实现。
 - `tests`：代码、正文代码块、图片和站点结构测试。
 - `scripts/build_books.py`：组合双语发布站点。
+
+## 致谢 / Acknowledgements
+
+部分示例和验证测试使用 [Optiland](https://github.com/optiland/optiland)。感谢 Kramer Harrison 与 Optiland 贡献者以 MIT License 发布该软件。完整许可原文见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+Selected examples and validation tests use [Optiland](https://github.com/optiland/optiland). We thank Kramer Harrison and the Optiland contributors for publishing it under the MIT License. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## 许可证 / Licenses
 

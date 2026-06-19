@@ -8,13 +8,19 @@ src = "src"
 [build]
 build-dir = "../../site/zh"
 
+[preprocessor.katex]
+after = ["links"]
+no-css = true
+output = "htmlAndMathml"
+throw-on-error = true
+
 [output.html]
 default-theme = "light"
 preferred-dark-theme = "navy"
-mathjax-support = true
+mathjax-support = false
 git-repository-url = "https://github.com/Inspiration-Overflow/computational-optics"
 git-repository-icon = "fa-github"
-additional-css = ["../theme/custom.css"]
+additional-css = ["../theme/custom.css", "../theme/katex.min.css"]
 additional-js = ["../theme/book.js"]
 
 [output.html.search]

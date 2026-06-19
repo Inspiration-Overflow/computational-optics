@@ -27,3 +27,4 @@ table { display: block; overflow-x: auto; border-collapse: collapse; }
   .language-link, .book-license { display: none; }
   .content { max-width: none; }
 }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.35rem; }

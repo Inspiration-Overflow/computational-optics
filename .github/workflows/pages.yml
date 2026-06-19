@@ -26,8 +26,10 @@ jobs:
         run: uv sync --locked
       - name: Test code and book structure
         run: uv run pytest -q
-      - name: Install mdBook 0.4.52
-        run: cargo install mdbook --version 0.4.52 --locked
+      - name: Install mdBook and the LaTeX renderer
+        run: |
+          cargo install mdbook --version 0.4.52 --locked
+          cargo install mdbook-katex --version 0.9.4 --locked
       - name: Build the publication
         run: uv run python scripts/build_books.py
       - uses: actions/configure-pages@v5

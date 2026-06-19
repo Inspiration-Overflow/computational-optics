@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 BOOKS = (ROOT / "books" / "en", ROOT / "books" / "zh")
 REQUIRED_MDBOOK_VERSION = "0.4.52"
+REQUIRED_KATEX_VERSION = "0.9.4"
 
 
 class _ReferenceParser(HTMLParser):
@@ -27,13 +28,13 @@ class _ReferenceParser(HTMLParser):
         self.references.extend(value for name, value in attrs if name in names and value)
 
 
-def _mdbook_version() -> str:
+def _tool_version(executable: str) -> str:
     completed = subprocess.run(
-        ["mdbook", "--version"], check=True, capture_output=True, text=True
+        [executable, "--version"], check=True, capture_output=True, text=True
     )
     match = re.search(r"\d+\.\d+\.\d+", completed.stdout)
     if match is None:
-        raise RuntimeError(f"Could not parse mdBook version: {completed.stdout!r}")
+        raise RuntimeError(f"Could not parse {executable} version: {completed.stdout!r}")
     return match.group(0)
 
 
@@ -73,6 +74,8 @@ def _validate_site() -> None:
         SITE / "en" / "chapter-18.html",
         SITE / "zh" / "chapter-18.html",
         SITE / "figures" / "chapter_16" / "cooke_chain_opd_psf_mtf.png",
+        SITE / "theme" / "katex.min.css",
+        SITE / "theme" / "fonts" / "KaTeX_Main-Regular.woff2",
     ]
     missing = [path.relative_to(ROOT).as_posix() for path in required if not path.is_file()]
 
@@ -85,14 +88,24 @@ def _validate_site() -> None:
             if target is not None and not target.exists():
                 broken.append(f"{page.relative_to(SITE).as_posix()}: {reference}")
 
-    if missing or broken:
+    formula_failures: list[str] = []
+    for language in ("en", "zh"):
+        formula_page = SITE / language / "chapter-11.html"
+        content = formula_page.read_text(encoding="utf-8")
+        if 'class="katex' not in content:
+            formula_failures.append(f"{language}/chapter-11.html has no static KaTeX output")
+        if "MathJax" in content or "$$" in content:
+            formula_failures.append(f"{language}/chapter-11.html contains client-side or raw math")
+
+    if missing or broken or formula_failures:
         details = []
         if missing:
             details.append(f"missing outputs: {', '.join(missing)}")
         if broken:
             details.append(f"broken local references: {', '.join(broken[:20])}")
+        if formula_failures:
+            details.append(f"formula rendering failures: {', '.join(formula_failures)}")
         raise RuntimeError("; ".join(details))
-
 
 def main() -> int:
     parser = argparse.ArgumentParser()
@@ -103,11 +116,19 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    version = _mdbook_version()
-    if version != REQUIRED_MDBOOK_VERSION and not args.allow_version_mismatch:
+    versions = {
+        "mdbook": (REQUIRED_MDBOOK_VERSION, _tool_version("mdbook")),
+        "mdbook-katex": (REQUIRED_KATEX_VERSION, _tool_version("mdbook-katex")),
+    }
+    mismatches = [
+        f"{tool} {required} is required; found {actual}"
+        for tool, (required, actual) in versions.items()
+        if required != actual
+    ]
+    if mismatches and not args.allow_version_mismatch:
         raise RuntimeError(
-            f"mdBook {REQUIRED_MDBOOK_VERSION} is required; found {version}. "
-            "Pass --allow-version-mismatch only for local compatibility checks."
+            "; ".join(mismatches)
+            + ". Pass --allow-version-mismatch only for local compatibility checks."
         )
 
     _prepare_site()

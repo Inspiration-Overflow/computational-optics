@@ -14,11 +14,12 @@
     .en { margin: .65rem 0 2rem; color: #5f6368; font-size: clamp(1.25rem, 4vw, 2rem); }
     p { max-width: 58ch; line-height: 1.7; }
     nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
-    a { padding: 1rem 1.25rem; border: 1px solid #222; border-radius: 6px; color: inherit; font-weight: 650; text-align: center; text-decoration: none; }
-    a:hover { background: #202124; color: #fff; }
+    nav a { padding: 1rem 1.25rem; border: 1px solid #222; border-radius: 6px; color: inherit; font-weight: 650; text-align: center; text-decoration: none; }
+    nav a:hover { background: #202124; color: #fff; }
+    .ack { margin-top: 1.5rem; font-size: .9rem; color: #5f6368; }
     footer { margin-top: 2rem; font-size: .82rem; color: #6b6b6b; }
     @media (max-width: 520px) { nav { grid-template-columns: 1fr; } }
-    @media (prefers-color-scheme: dark) { body { background: #16181b; color: #e8eaed; } main { background: #202124; border-color: #3c4043; } .en, footer { color: #bdc1c6; } a { border-color: #e8eaed; } a:hover { background: #e8eaed; color: #202124; } }
+    @media (prefers-color-scheme: dark) { body { background: #16181b; color: #e8eaed; } main { background: #202124; border-color: #3c4043; } .en, footer { color: #bdc1c6; } nav a { border-color: #e8eaed; } nav a:hover { background: #e8eaed; color: #202124; } }
   </style>
 </head>
 <body>
@@ -27,6 +28,7 @@
     <div class="en">Computational Optics</div>
     <p>从镜头处方、光线追迹和波前误差，到 PSF、OTF 与 MTF 的计算过程。书中包含公式、插图和经过测试的 Python 示例。</p>
     <nav aria-label="Language selection"><a href="zh/">阅读中文版</a><a href="en/">Read in English</a></nav>
+    <p class="ack">部分示例和验证测试使用 <a href="https://github.com/optiland/optiland">Optiland</a>。感谢 Kramer Harrison 与 Optiland 贡献者。</p>
     <footer>Inspiration Overflow · Text and figures: CC BY 4.0 · Code: MIT</footer>
   </main>
 </body>
