@@ -1,0 +1,7 @@
+.pytest_cache/
+.venv/
+__pycache__/
+*.py[cod]
+site/
+validation/
+tmp_validation_figures/
