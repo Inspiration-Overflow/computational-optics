@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《计算光学 / Computational Optics》双语电子书">
-  <title>计算光学 / Computational Optics</title>
+  <meta name="description" content="Computational Optics: a bilingual electronic book with tested Python examples.">
+  <title>Computational Optics</title>
   <style>
     :root { color-scheme: light dark; font-family: Inter, "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; }
     * { box-sizing: border-box; }
     body { min-height: 100vh; margin: 0; display: grid; place-items: center; background: #f7f7f5; color: #202124; }
     main { width: min(92vw, 760px); padding: clamp(2rem, 7vw, 5rem); background: #fff; border: 1px solid #deded8; border-radius: 12px; box-shadow: 0 16px 50px rgb(0 0 0 / 8%); }
     h1 { margin: 0; font-size: clamp(2.2rem, 8vw, 4.6rem); line-height: 1.05; letter-spacing: -.03em; }
-    .en { margin: .65rem 0 2rem; color: #5f6368; font-size: clamp(1.25rem, 4vw, 2rem); }
+    .subtitle { margin: .65rem 0 2rem; color: #5f6368; font-size: clamp(1.25rem, 4vw, 2rem); }
     p { max-width: 58ch; line-height: 1.7; }
     nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
     nav a { padding: 1rem 1.25rem; border: 1px solid #222; border-radius: 6px; color: inherit; font-weight: 650; text-align: center; text-decoration: none; }
@@ -19,16 +19,16 @@
     .ack { margin-top: 1.5rem; font-size: .9rem; color: #5f6368; }
     footer { margin-top: 2rem; font-size: .82rem; color: #6b6b6b; }
     @media (max-width: 520px) { nav { grid-template-columns: 1fr; } }
-    @media (prefers-color-scheme: dark) { body { background: #16181b; color: #e8eaed; } main { background: #202124; border-color: #3c4043; } .en, footer { color: #bdc1c6; } nav a { border-color: #e8eaed; } nav a:hover { background: #e8eaed; color: #202124; } }
+    @media (prefers-color-scheme: dark) { body { background: #16181b; color: #e8eaed; } main { background: #202124; border-color: #3c4043; } .subtitle, footer { color: #bdc1c6; } nav a { border-color: #e8eaed; } nav a:hover { background: #e8eaed; color: #202124; } }
   </style>
 </head>
 <body>
   <main>
-    <h1>计算光学</h1>
-    <div class="en">Computational Optics</div>
-    <p>从镜头处方、光线追迹和波前误差，到 PSF、OTF 与 MTF 的计算过程。书中包含公式、插图和经过测试的 Python 示例。</p>
-    <nav aria-label="Language selection"><a href="zh/">阅读中文版</a><a href="en/">Read in English</a></nav>
-    <p class="ack">部分示例和验证测试使用 <a href="https://github.com/optiland/optiland">Optiland</a>。感谢 Kramer Harrison 与 Optiland 贡献者。</p>
+    <h1>Computational Optics</h1>
+    <div class="subtitle">计算光学</div>
+    <p>From lens prescriptions, ray tracing, and wavefront error to PSF, OTF, and MTF. This bilingual electronic book includes mathematical derivations, figures, and tested Python examples.</p>
+    <nav aria-label="Language selection"><a href="en/">Read in English</a><a href="zh/">阅读中文版</a></nav>
+    <p class="ack">Selected examples and validation tests use <a href="https://github.com/optiland/optiland">Optiland</a>. We thank Kramer Harrison and the Optiland contributors.</p>
     <footer>Inspiration Overflow · Text and figures: CC BY 4.0 · Code: MIT</footer>
   </main>
 </body>

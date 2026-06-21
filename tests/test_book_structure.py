@@ -56,7 +56,11 @@ def test_publication_configuration_is_present():
         assert "../theme/katex.min.css" in config
         assert "additional-css" in config
         assert "additional-js" in config
-    assert (root / "site-src" / "index.html").is_file()
+    landing = (root / "site-src" / "index.html").read_text(encoding="utf-8")
+    assert '<html lang="en">' in landing
+    assert "<h1>Computational Optics</h1>" in landing
+    assert 'href="en/"' in landing
+    assert 'href="zh/"' in landing
     assert (root / "LICENSE-CONTENT").is_file()
     notices = (root / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
     assert "Copyright (c) 2024 Kramer Harrison" in notices
